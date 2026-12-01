@@ -5,1162 +5,186 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="从零搭建 GitLab CI/CD：实验环境、Runner、YAML、缓存、制品、测试、镜像、部署、安全与运维。"
+      content="tces1 的交互式技术项目导航：容器、Kubernetes、消息队列、CI/CD、算法与工程实践。"
     />
-    <meta name="theme-color" content="#7c3aed" />
-    <title>GitLab CI/CD 完整教程</title>
+    <meta name="theme-color" content="#07090f" />
+    <meta property="og:title" content="tces1 · Systems Atlas" />
+    <meta
+      property="og:description"
+      content="把复杂系统拆成可以探索的地图。浏览所有交互式技术项目。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tces1.github.io/" />
+    <title>tces1 · Systems Atlas</title>
     <link rel="stylesheet" href="./styles.css" />
     <script src="./script.js" defer></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">跳到正文</a>
+  <body id="top">
+    <canvas id="network" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-    <div class="mobile-bar">
-      <strong>GitLab CI/CD 教程</strong>
-      <button class="menu-button" type="button" aria-expanded="false">章节</button>
-    </div>
+    <a class="skip-link" href="#projects">跳到项目</a>
 
-    <div class="layout">
-      <aside class="sidebar" aria-label="教程导航">
-        <a class="brand" href="#top">
-          GitLab CI/CD
-          <small>从零到生产实践</small>
-        </a>
+    <header class="site-header">
+      <a class="identity" href="/" aria-label="返回首页">
+        <span class="identity-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>
+          <strong>tces1</strong>
+          <small>systems atlas</small>
+        </span>
+      </a>
 
-        <div class="progress-wrap">
-          <div class="progress-label">
-            <span>学习进度</span>
-            <span class="progress-text">0/14</span>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/tces1" target="_blank" rel="noreferrer">GitHub</a>
+        <button class="command-button" type="button" data-focus-search>
+          搜索 <kbd>/</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+
+        <div class="status-line">
+          <span class="pulse"></span>
+          <span>LIVE PROJECT INDEX</span>
+          <span class="status-separator">/</span>
+          <span id="project-count-top">SYNCING</span>
+        </div>
+
+        <h1 id="hero-title">
+          把复杂系统，
+          <span>拆成可以探索的地图。</span>
+        </h1>
+
+        <p class="hero-copy">
+          容器运行时、Kubernetes、消息队列、CI/CD、算法与工程实践。
+          每个项目都试图从接口、调用链和真实实验出发，把“会用”推进到“理解为什么”。
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-action" href="#projects">
+            探索项目
+            <span aria-hidden="true">↘</span>
+          </a>
+          <a class="secondary-action" href="https://github.com/tces1" target="_blank" rel="noreferrer">
+            查看 GitHub
+          </a>
+        </div>
+
+        <div class="signal-strip" aria-label="站点信息">
+          <div>
+            <span class="signal-label">PROJECTS</span>
+            <strong id="project-count">—</strong>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-bar"></div>
+          <div>
+            <span class="signal-label">FOCUS</span>
+            <strong id="focus-label">SYSTEMS</strong>
+          </div>
+          <div>
+            <span class="signal-label">SOURCE</span>
+            <strong id="source-status">GITHUB API</strong>
+          </div>
+          <div>
+            <span class="signal-label">LOCAL TIME</span>
+            <strong id="local-time">--:--:--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / PROJECT DIRECTORY</p>
+            <h2 id="projects-title">选择一条探索路径</h2>
+          </div>
+          <p>
+            数据从 GitHub 自动同步。账号下新启用 Pages 的仓库会自动出现在这里。
+          </p>
+        </div>
+
+        <div class="project-tools">
+          <label class="search-shell">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="project-search"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索项目、技术或关键词"
+              aria-label="搜索项目"
+            />
+            <kbd>ESC</kbd>
+          </label>
+          <div class="sync-state" aria-live="polite">
+            <span class="sync-dot"></span>
+            <span id="sync-text">正在同步 GitHub</span>
           </div>
         </div>
 
-        <input class="search" type="search" placeholder="搜索章节内容" aria-label="搜索教程" />
-        <div class="no-results">没有匹配章节</div>
-
-        <nav class="chapter-nav">
-          <a href="#chapter-00"><span class="num">00</span><span>学习路线与准备</span></a>
-          <a href="#chapter-01"><span class="num">01</span><span>CI/CD 与执行模型</span></a>
-          <a href="#chapter-02"><span class="num">02</span><span>搭建实验环境</span></a>
-          <a href="#chapter-03"><span class="num">03</span><span>Runner 搭建与注册</span></a>
-          <a href="#chapter-04"><span class="num">04</span><span>第一条流水线</span></a>
-          <a href="#chapter-05"><span class="num">05</span><span>脚本与 YAML 写法</span></a>
-          <a href="#chapter-06"><span class="num">06</span><span>缓存、制品与报告</span></a>
-          <a href="#chapter-07"><span class="num">07</span><span>规则、DAG 与复用</span></a>
-          <a href="#chapter-08"><span class="num">08</span><span>测试与服务容器</span></a>
-          <a href="#chapter-09"><span class="num">09</span><span>安全构建容器镜像</span></a>
-          <a href="#chapter-10"><span class="num">10</span><span>环境、部署与回滚</span></a>
-          <a href="#chapter-11"><span class="num">11</span><span>变量、密钥与安全</span></a>
-          <a href="#chapter-12"><span class="num">12</span><span>Runner 运维与排错</span></a>
-          <a href="#chapter-13"><span class="num">13</span><span>综合项目与验收</span></a>
-        </nav>
-
-        <div class="sidebar-footer">
-          静态网站，无后端、无外部依赖。学习进度仅保存在当前浏览器。
+        <div class="project-grid" id="project-grid" aria-live="polite" aria-busy="true">
+          <div class="project-skeleton"></div>
+          <div class="project-skeleton"></div>
+          <div class="project-skeleton"></div>
+          <div class="project-skeleton"></div>
         </div>
-      </aside>
 
-      <main class="content" id="main">
-        <header class="hero" id="top">
-          <p class="eyebrow">从零到生产实践</p>
-          <h1>GitLab CI/CD 完整教程</h1>
-          <p class="lead">
-            从本地实验环境和 Runner 开始，逐步掌握流水线脚本、缓存与制品、测试、容器镜像、受控部署、安全边界和生产运维。
-          </p>
-          <div class="stats">
-            <div class="stat"><strong>14</strong><span>完整章节</span></div>
-            <div class="stat"><strong>约 11 小时</strong><span>含动手实验</span></div>
-            <div class="stat"><strong>1 个</strong><span>综合验收项目</span></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>NO MATCH</span>
+          <h3>没有找到匹配项目</h3>
+          <button type="button" data-clear-search>清除搜索</button>
+        </div>
+      </section>
+
+      <section class="principles" aria-labelledby="principles-title">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-index">02 / OPERATING PRINCIPLES</p>
+            <h2 id="principles-title">项目构建原则</h2>
           </div>
-        </header>
-
-        <article class="chapter" id="chapter-00">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 00 章 · 基础 · 15 分钟</p>
-              <h2>学习路线与准备</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-00" /> 已完成
-            </label>
-          </header>
-
-          <p>
-            本教程是一套可操作实验，不只是 YAML 关键字清单。完成后，你会拥有一台可接任务的 Docker
-            Runner、一套 Node.js 示例项目流水线，以及从提交、测试、打包、镜像构建到受控部署的完整认知。
-          </p>
-
-          <h3>三种实验路线</h3>
-          <div class="grid three">
-            <div class="card">
-              <h4>A · 全本地</h4>
-              <p>Docker 中运行 GitLab CE 和 Runner，最完整。建议 4 核 CPU、8 GB 可用内存。</p>
-            </div>
-            <div class="card">
-              <h4>B · 轻量</h4>
-              <p>GitLab.com 保存项目，本地搭建 Docker Runner。适合机器资源有限的学习者。</p>
-            </div>
-            <div class="card">
-              <h4>C · 仅 YAML</h4>
-              <p>GitLab.com 加托管 Runner。可跳过环境搭建，但应阅读 Runner 安全与运维章节。</p>
-            </div>
-          </div>
-
-          <h3>前置条件</h3>
-          <ul>
-            <li>会使用 <code>git clone/add/commit/push</code>。</li>
-            <li>安装 Docker Engine 或 Docker Desktop，并能运行 <code>docker version</code>。</li>
-            <li>全本地路线准备约 20 GB 磁盘；macOS/Windows 需给 Docker Desktop 分配足够内存。</li>
-            <li>示例使用 Node.js 22，但 CI 会在容器内运行，不要求主机安装 Node.js。</li>
-          </ul>
-
-          <div class="callout">
-            <strong>推荐顺序</strong>
-            先用 echo 跑通最小流水线，再加入真实测试和构建，最后学习部署、安全与运维。不要一开始就堆叠所有功能。
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-01">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 01 章 · 基础 · 25 分钟</p>
-              <h2>CI/CD 与执行模型</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-01" /> 已完成
-            </label>
-          </header>
-
-          <h3>从提交到执行</h3>
-          <div class="flow">
-            <div class="flow-item"><strong>Git push</strong><span>代码进入仓库</span></div>
-            <div class="flow-item"><strong>Pipeline</strong><span>解析 CI 配置</span></div>
-            <div class="flow-item"><strong>Job</strong><span>进入任务队列</span></div>
-            <div class="flow-item"><strong>Runner</strong><span>领取匹配任务</span></div>
-            <div class="flow-item"><strong>Executor</strong><span>创建执行环境</span></div>
-          </div>
-
-          <p>
-            GitLab 负责保存代码、解析配置和调度；Runner 是独立进程，真正执行命令。没有在线且标签匹配的
-            Runner，Job 会一直处于 <code>pending</code>。
-          </p>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>对象</th><th>职责</th><th>常见误区</th></tr></thead>
-              <tbody>
-                <tr><td>Pipeline</td><td>一次完整自动化执行</td><td>不等于单个脚本</td></tr>
-                <tr><td>Stage</td><td>粗粒度顺序分组</td><td>同一 Stage 的 Job 默认并行</td></tr>
-                <tr><td>Job</td><td>最小调度和执行单位</td><td>每个 Job 通常是全新环境</td></tr>
-                <tr><td>Runner</td><td>从队列领取 Job</td><td>不是 GitLab 服务本身</td></tr>
-                <tr><td>Executor</td><td>决定 Job 在何处运行</td><td>Docker executor 不等于 DinD</td></tr>
-                <tr><td>Artifact</td><td>保存、传递构建结果</td><td>不是依赖缓存</td></tr>
-                <tr><td>Cache</td><td>复用可重新生成的依赖</td><td>不能保证一定命中</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Executor 怎么选</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Executor</th><th>优点</th><th>适用场景</th><th>风险</th></tr></thead>
-              <tbody>
-                <tr><td>Docker</td><td>环境一致、容易清理</td><td>通用 CI，教程首选</td><td>需控制镜像与挂载</td></tr>
-                <tr><td>Shell</td><td>直接使用主机工具</td><td>可信内部项目、特殊硬件</td><td>隔离弱</td></tr>
-                <tr><td>Kubernetes</td><td>弹性强</td><td>大规模云原生负载</td><td>配置和运维复杂</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-02">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 02 章 · 基础 · 60 分钟</p>
-              <h2>搭建实验环境</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-02" /> 已完成
-            </label>
-          </header>
-
-          <p>
-            下面的 Compose 把 GitLab 与 Runner 放进固定名称的 Docker 网络。后续 Job
-            容器也会加入该网络，从而解析 <code>gitlab.local</code> 并克隆仓库。
-          </p>
-
-          <div class="code-block">
-            <div class="code-title"><span>compose.yaml</span><button class="copy">复制</button></div>
-            <pre><code>services:
-  gitlab:
-    image: gitlab/gitlab-ce:${GITLAB_TAG:-latest}
-    container_name: gitlab
-    hostname: gitlab.local
-    restart: unless-stopped
-    environment:
-      GITLAB_OMNIBUS_CONFIG: |
-        external_url 'http://gitlab.local:8929'
-        gitlab_rails['gitlab_shell_ssh_port'] = 2224
-    ports:
-      - "8929:8929"
-      - "2224:22"
-    volumes:
-      - ./gitlab/config:/etc/gitlab
-      - ./gitlab/logs:/var/log/gitlab
-      - ./gitlab/data:/var/opt/gitlab
-    shm_size: "256m"
-    networks:
-      ci:
-        aliases: [gitlab.local]
-
-  runner:
-    image: gitlab/gitlab-runner:${RUNNER_TAG:-latest}
-    container_name: gitlab-runner
-    restart: unless-stopped
-    depends_on: [gitlab]
-    volumes:
-      - ./runner/config:/etc/gitlab-runner
-      # 仅限隔离的学习环境
-      - /var/run/docker.sock:/var/run/docker.sock
-    networks: [ci]
-
-networks:
-  ci:
-    name: gitlab-ci-lab</code></pre>
-          </div>
-
-          <div class="callout warning">
-            <strong>版本策略</strong>
-            上例为了首次实验方便默认使用 latest。团队和生产环境必须固定到经过验证的明确版本，并按官方升级路径逐级升级。
-          </div>
-
-          <h3>启动与初始化</h3>
-          <div class="code-block">
-            <div class="code-title"><span>终端命令</span><button class="copy">复制</button></div>
-            <pre><code>mkdir gitlab-ci-lab &amp;&amp; cd gitlab-ci-lab
-# 保存 compose.yaml 后执行
-echo "127.0.0.1 gitlab.local" | sudo tee -a /etc/hosts
-docker compose up -d
-docker compose ps
-docker logs -f gitlab
-
-# 新终端检查健康状态
-curl http://gitlab.local:8929/-/health
-
-# 获取 root 初始密码，登录后立即修改
-docker exec gitlab grep 'Password:' /etc/gitlab/initial_root_password</code></pre>
-          </div>
-
-          <p>
-            首次初始化通常需要数分钟。健康端点应返回 <code>GitLab OK</code>。如果页面长期不可用，先查看
-            <code>docker logs gitlab</code>，再检查内存和磁盘。
-          </p>
-
-          <h3>暂停与清理</h3>
-          <div class="code-block">
-            <div class="code-title"><span>环境生命周期</span><button class="copy">复制</button></div>
-            <pre><code># 暂停并保留容器
-docker compose stop
-docker compose start
-
-# 删除容器，绑定目录中的数据仍保留
-docker compose down
-
-# 彻底删除实验数据前必须确认无重要内容
-docker compose down
-sudo rm -rf gitlab runner</code></pre>
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-03">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 03 章 · 基础 · 45 分钟</p>
-              <h2>Runner 搭建与注册</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-03" /> 已完成
-            </label>
-          </header>
-
-          <ol>
-            <li>在 GitLab 创建名为 <code>gitlab-ci-demo</code> 的空项目。</li>
-            <li>进入 <strong>Settings → CI/CD → Runners → Create project runner</strong>。</li>
-            <li>添加标签 <code>lab-docker</code>，暂时关闭 Run untagged jobs。</li>
-            <li>复制短暂显示的、通常以 <code>glrt-</code> 开头的认证令牌。</li>
-          </ol>
-
-          <div class="callout warning">
-            <strong>不要照搬旧教程</strong>
-            新流程使用 Runner authentication token 和 <code>--token</code>。旧的
-            <code>--registration-token</code> 工作流已经被替代。
-          </div>
-
-          <div class="code-block">
-            <div class="code-title"><span>注册 Docker executor</span><button class="copy">复制</button></div>
-            <pre><code>export RUNNER_TOKEN='glrt-请粘贴你的令牌'
-
-docker exec -it gitlab-runner gitlab-runner register \
-  --non-interactive \
-  --url "http://gitlab.local:8929" \
-  --token "$RUNNER_TOKEN" \
-  --executor "docker" \
-  --docker-image "alpine:3.20" \
-  --description "lab-docker-runner"</code></pre>
-          </div>
-
-          <p>
-            GitLab.com 路线只需把 URL 改为 <code>https://gitlab.com</code>。注册成功后配置写入
-            <code>runner/config/config.toml</code>，其中包含认证令牌，必须限制访问。
-          </p>
-
-          <h3>全本地路线的网络配置</h3>
-          <div class="code-block">
-            <div class="code-title"><span>config.toml 关键片段</span><button class="copy">复制</button></div>
-            <pre><code>concurrent = 2
-check_interval = 0
-
-[[runners]]
-  name = "lab-docker-runner"
-  url = "http://gitlab.local:8929"
-  executor = "docker"
-
-  [runners.docker]
-    image = "alpine:3.20"
-    privileged = false
-    network_mode = "gitlab-ci-lab"
-    volumes = ["/cache"]
-    pull_policy = "if-not-present"</code></pre>
-          </div>
-
-          <p>保留注册命令生成的 token 等字段，只增加或修改上述配置。然后应用并验证：</p>
-          <div class="code-block">
-            <div class="code-title"><span>验证 Runner</span><button class="copy">复制</button></div>
-            <pre><code>docker restart gitlab-runner
-docker exec gitlab-runner gitlab-runner verify
-docker logs --tail 100 gitlab-runner</code></pre>
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-04">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 04 章 · 基础 · 35 分钟</p>
-              <h2>第一条流水线</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-04" /> 已完成
-            </label>
-          </header>
-
-          <h3>创建零依赖 Node.js 示例</h3>
-          <div class="code-block">
-            <div class="code-title"><span>建立项目</span><button class="copy">复制</button></div>
-            <pre><code>mkdir gitlab-ci-demo &amp;&amp; cd gitlab-ci-demo
-git init
-mkdir -p src test
-
-cat &gt; package.json &lt;&lt;'JSON'
-{
-  "name": "gitlab-ci-demo",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "lint": "node --check src/math.js",
-    "test": "node --test"
-  }
-}
-JSON
-
-cat &gt; src/math.js &lt;&lt;'JS'
-export const add = (a, b) =&gt; a + b;
-JS
-
-cat &gt; test/math.test.js &lt;&lt;'JS'
-import test from "node:test";
-import assert from "node:assert/strict";
-import { add } from "../src/math.js";
-
-test("add", () =&gt; assert.equal(add(2, 3), 5));
-JS
-
-npm install --package-lock-only
-npm test</code></pre>
-          </div>
-
-          <h3>添加 .gitlab-ci.yml</h3>
-          <div class="code-block">
-            <div class="code-title"><span>.gitlab-ci.yml</span><button class="copy">复制</button></div>
-            <pre><code>stages:
-  - verify
-  - test
-
-default:
-  image: node:22-alpine
-  tags:
-    - lab-docker
-
-show-context:
-  stage: verify
-  script:
-    - node --version
-    - echo "project=$CI_PROJECT_PATH"
-    - echo "branch=$CI_COMMIT_REF_NAME"
-    - echo "sha=$CI_COMMIT_SHORT_SHA"
-
-unit-test:
-  stage: test
-  script:
-    - npm ci
-    - npm test</code></pre>
-          </div>
-
-          <div class="code-block">
-            <div class="code-title"><span>提交并推送</span><button class="copy">复制</button></div>
-            <pre><code>git add .
-git commit -m "ci: add first pipeline"
-git branch -M main
-git remote add origin http://gitlab.local:8929/root/gitlab-ci-demo.git
-git push -u origin main</code></pre>
-          </div>
-
-          <div class="callout success">
-            <strong>本章验收</strong>
-            Pipeline 显示 passed。把测试期望值从 5 改为 6，观察失败后再修复。你应能解释为什么不同 Job
-            不能依赖工作目录残留。
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-05">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 05 章 · 基础 · 55 分钟</p>
-              <h2>脚本与 YAML 写法</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-05" /> 已完成
-            </label>
-          </header>
-
-          <p>
-            每个 <code>script</code> 数组项会被 Runner 组合成 Shell 脚本。命令返回非零状态通常会让 Job
-            失败。不要用 <code>|| true</code> 掩盖真实错误。
-          </p>
-
-          <div class="code-block">
-            <div class="code-title"><span>单行、多行与折叠</span><button class="copy">复制</button></div>
-            <pre><code>shell-style:
-  script:
-    - npm ci
-
-    # | 保留换行，适合真正的多行脚本
-    - |
-      set -eu
-      echo "开始检查"
-      npm run lint
-      npm test
-
-    # &gt; 折叠成一个长命令
-    - &gt;
-      node scripts/release.js
-      --project "$CI_PROJECT_PATH"
-      --sha "$CI_COMMIT_SHA"</code></pre>
-          </div>
-
-          <div class="callout warning">
-            Alpine 默认使用 ash，不支持 Bash 的全部语法。需要数组、<code>[[ ]]</code> 或
-            <code>pipefail</code> 时，选用含 Bash 的镜像并显式执行 Bash 脚本。
-          </div>
-
-          <h3>default 与生命周期脚本</h3>
-          <div class="code-block">
-            <div class="code-title"><span>减少重复</span><button class="copy">复制</button></div>
-            <pre><code>default:
-  image: node:22-alpine
-  tags: [lab-docker]
-  interruptible: true
-  before_script:
-    - node --version
-    - npm ci --cache .npm --prefer-offline
-
-lint:
-  script:
-    - npm run lint
-
-test:
-  script:
-    - npm test
-  after_script:
-    - echo "即使 script 失败也执行清理"</code></pre>
-          </div>
-
-          <ul>
-            <li><code>before_script</code> 与 <code>script</code> 在同一 Shell 上下文组合执行。</li>
-            <li><code>after_script</code> 在独立 Shell 上下文执行，不要依赖之前的 <code>export</code> 或 <code>cd</code>。</li>
-            <li>Job 内同名配置通常覆盖 default，而不是自动深度合并。</li>
-            <li>敏感变量放 GitLab CI/CD Variables；Shell 中始终写成 <code>"$VARIABLE"</code>。</li>
-          </ul>
-
-          <h3>只重试基础设施故障</h3>
-          <div class="code-block">
-            <div class="code-title"><span>timeout 与 retry</span><button class="copy">复制</button></div>
-            <pre><code>integration-test:
-  timeout: 20m
-  retry:
-    max: 2
-    when:
-      - runner_system_failure
-      - stuck_or_timeout_failure
-  script:
-    - ./scripts/integration-test.sh</code></pre>
-          </div>
-        </article>
-
-        <article class="chapter" id="chapter-06">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 06 章 · 进阶 · 40 分钟</p>
-              <h2>缓存、制品与报告</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-06" /> 已完成
-            </label>
-          </header>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>维度</th><th>Cache</th><th>Artifact</th></tr></thead>
-              <tbody>
-                <tr><td>目的</td><td>加速可重新下载或生成的内容</td><td>保存构建结果、报告并跨 Job 传递</td></tr>
-                <tr><td>可靠性</td><td>尽力而为，可能不存在</td><td>上传后由 GitLab 管理</td></tr>
-                <tr><td>典型内容</td><td>.npm、Maven、Gradle 缓存</td><td>二进制、dist、测试报告</td></tr>
-                <tr><td>原则</td><td>缺失时 Job 仍应正确运行</td><td>下游可把它当作输入契约</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>以锁文件作为缓存键</h3>
-          <div class="code-block">
-            <div class="code-title"><span>依赖缓存</span><button class="copy">复制</button></div>
-            <pre><code>default:
-  image: node:22-alpine
-  cache:
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - .npm/
-    policy: pull-push
-  before_script:
-    - npm ci --cache .npm --prefer-offline
-
-test:
-  cache:
-    key:
-      files: [package-lock.json]
-    paths: [.npm/]
-    policy: pull
-  script:
-    - npm test</code></pre>
-          </div>
-
-          <p>
-            缓存下载目录而不是 <code>node_modules</code> 通常更稳妥；<code>npm ci</code>
-            仍负责验证锁文件并重建依赖树。
-          </p>
-
-          <h3>保存构建产物与 JUnit 报告</h3>
-          <div class="code-block">
-            <div class="code-title"><span>artifacts</span><button class="copy">复制</button></div>
-            <pre><code>build:
-  stage: build
-  script:
-    - npm run build
-  artifacts:
-    name: "dist-$CI_COMMIT_SHORT_SHA"
-    paths: [dist/]
-    expire_in: 7 days
-
-unit-test:
-  stage: test
-  script:
-    - node --test --test-reporter=junit &gt; junit.xml
-  artifacts:
-    when: always
-    reports:
-      junit: junit.xml
-    paths: [junit.xml]
-    expire_in: 7 days</code></pre>
-          </div>
-
-          <p><code>when: always</code> 确保测试失败时仍上传报告，便于在 GitLab UI 中定位失败用例。</p>
-        </article>
-
-        <article class="chapter" id="chapter-07">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 07 章 · 进阶 · 55 分钟</p>
-              <h2>规则、DAG 与复用</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-07" /> 已完成
-            </label>
-          </header>
-
-          <h3>先控制是否创建 Pipeline</h3>
-          <div class="code-block">
-            <div class="code-title"><span>workflow: rules</span><button class="copy">复制</button></div>
-            <pre><code>workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS'
-      when: never
-    - if: '$CI_COMMIT_BRANCH'
-    - if: '$CI_COMMIT_TAG'</code></pre>
-          </div>
-
-          <p>
-            常见重复来源是一次 push 同时产生分支 Pipeline 和合并请求 Pipeline。先用
-            <code>workflow: rules</code> 决定 Pipeline，再用 Job 的 <code>rules</code> 决定 Job。
-          </p>
-
-          <div class="code-block">
-            <div class="code-title"><span>按改动和标签运行</span><button class="copy">复制</button></div>
-            <pre><code>docs-check:
-  script: [./scripts/check-docs.sh]
-  rules:
-    - changes:
-        - docs/**/*
-        - "*.md"
-
-release:
-  script: [./scripts/release.sh]
-  rules:
-    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'</code></pre>
-          </div>
-
-          <div class="callout warning">
-            同一个 Job 不要混用 <code>rules</code> 与旧式 <code>only/except</code>。规则从上到下匹配，第一条命中后停止。
-          </div>
-
-          <h3>用 needs 缩短关键路径</h3>
-          <div class="code-block">
-            <div class="code-title"><span>DAG 流水线</span><button class="copy">复制</button></div>
-            <pre><code>stages: [verify, build, test, package]
-
-lint:
-  stage: verify
-  needs: []
-  script: [npm run lint]
-
-build:
-  stage: build
-  needs: []
-  script: [npm run build]
-  artifacts:
-    paths: [dist/]
-
-unit-test:
-  stage: test
-  needs: []
-  script: [npm test]
-
-package:
-  stage: package
-  needs:
-    - job: build
-      artifacts: true
-    - job: unit-test
-      artifacts: false
-  script:
-    - tar -czf app.tgz dist/</code></pre>
-          </div>
-
-          <h3>复用配置</h3>
-          <div class="code-block">
-            <div class="code-title"><span>include 与 extends</span><button class="copy">复制</button></div>
-            <pre><code>include:
-  - local: .gitlab/ci/security.yml
-  - project: platform/ci-templates
-    ref: v2.3.1
-    file: /node/base.yml
-
-.node-job:
-  image: node:22-alpine
-  tags: [lab-docker]
-  before_script:
-    - npm ci --cache .npm --prefer-offline
-
-lint:
-  extends: .node-job
-  script: [npm run lint]</code></pre>
-          </div>
-
-          <p>跨项目模板必须固定到版本标签或提交 SHA，并经过代码审查；不要无条件引用会变化的 main。</p>
-        </article>
-
-        <article class="chapter" id="chapter-08">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 08 章 · 进阶 · 45 分钟</p>
-              <h2>测试与服务容器</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-08" /> 已完成
-            </label>
-          </header>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>层级</th><th>运行时机</th><th>特点</th></tr></thead>
-              <tbody>
-                <tr><td>Lint / 静态检查</td><td>立即，needs: []</td><td>最快反馈，不依赖构建</td></tr>
-                <tr><td>单元测试</td><td>每次提交</td><td>快、隔离、可并行</td></tr>
-                <tr><td>集成测试</td><td>合并请求或主分支</td><td>依赖数据库等服务</td></tr>
-                <tr><td>端到端测试</td><td>主分支、夜间或发布前</td><td>成本高，需稳定环境</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>PostgreSQL 服务容器</h3>
-          <div class="code-block">
-            <div class="code-title"><span>integration-test</span><button class="copy">复制</button></div>
-            <pre><code>integration-test:
-  image: node:22-bookworm-slim
-  services:
-    - name: postgres:17-alpine
-      alias: db
-  variables:
-    POSTGRES_DB: app_test
-    POSTGRES_USER: app
-    POSTGRES_PASSWORD: local-test-only
-    DATABASE_URL: "postgres://app:local-test-only@db:5432/app_test"
-  before_script:
-    - npm ci
-    - apt-get update
-    - apt-get install -y --no-install-recommends postgresql-client
-    - until pg_isready -h db -U app; do sleep 1; done
-  script:
-    - npm run db:migrate
-    - npm run test:integration</code></pre>
-          </div>
-
-          <ul>
-            <li>服务通过别名 <code>db</code> 访问，不是 localhost。</li>
-            <li>等待服务真正就绪，不要假设容器启动就代表数据库能接受连接。</li>
-            <li>示例密码只用于一次性测试数据库；真实外部服务使用受保护变量。</li>
-            <li>并行测试必须使用独立 schema、端口或资源前缀，避免互相污染。</li>
-          </ul>
-
-          <h3>质量门禁</h3>
-          <ul class="checklist">
-            <li>必要测试设为阻塞 Job，试验性扫描才考虑 <code>allow_failure</code>。</li>
-            <li>保护默认分支，要求 Pipeline 成功后才能合并。</li>
-            <li>失败报告用 <code>artifacts: when: always</code> 上传。</li>
-            <li>不稳定测试应隔离和修复，不能长期依赖 retry。</li>
-          </ul>
-        </article>
-
-        <article class="chapter" id="chapter-09">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 09 章 · 进阶 · 50 分钟</p>
-              <h2>安全构建容器镜像</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-09" /> 已完成
-            </label>
-          </header>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>方式</th><th>特权要求</th><th>安全特点</th><th>建议</th></tr></thead>
-              <tbody>
-                <tr><td>BuildKit rootless</td><td>通常不需要</td><td>无 Docker daemon；需允许用户命名空间</td><td>优先</td></tr>
-                <tr><td>Docker-in-Docker</td><td>通常需要</td><td>独立 daemon，但 privileged 风险高</td><td>专用 Runner</td></tr>
-                <tr><td>挂载 docker.sock</td><td>表面不需要</td><td>可控制宿主 Docker，存在容器逃逸风险</td><td>仅隔离实验机</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>BuildKit rootless</h3>
-          <div class="code-block">
-            <div class="code-title"><span>构建并推送镜像</span><button class="copy">复制</button></div>
-            <pre><code>build-image:
-  stage: package
-  image:
-    name: moby/buildkit:rootless
-    entrypoint: [""]
-  variables:
-    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
-    CACHE_IMAGE: "$CI_REGISTRY_IMAGE:buildcache"
-  before_script:
-    - mkdir -p ~/.docker
-    - |
-      cat &gt; ~/.docker/config.json &lt;&lt;EOF
-      {"auths":{"$CI_REGISTRY":{"username":"$CI_REGISTRY_USER","password":"$CI_REGISTRY_PASSWORD"}}}
-      EOF
-  script:
-    - |
-      buildctl-daemonless.sh build \
-        --frontend dockerfile.v0 \
-        --local context=. \
-        --local dockerfile=. \
-        --import-cache type=registry,ref="$CACHE_IMAGE" \
-        --export-cache type=registry,ref="$CACHE_IMAGE",mode=max \
-        --output type=image,name="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA",push=true</code></pre>
-          </div>
-
-          <div class="callout">
-            Self-Managed GitLab 必须先配置 Container Registry 和 TLS。若本地实验未配置 Registry，可先在 GitLab.com 项目练习。
-          </div>
-
-          <h3>镜像最低要求</h3>
-          <ul>
-            <li>固定基础镜像版本；高保证场景进一步固定 digest。</li>
-            <li>使用 <code>.dockerignore</code> 排除 <code>.git</code>、node_modules、测试输出和本地密钥。</li>
-            <li>运行阶段使用非 root 用户；不要把构建密钥复制进镜像层。</li>
-            <li>部署使用不可变提交 SHA 或 digest；latest 只能作为额外别名。</li>
-            <li>增加漏洞扫描、SBOM 和签名，并保存供应链元数据。</li>
-          </ul>
-        </article>
-
-        <article class="chapter" id="chapter-10">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 10 章 · 生产 · 55 分钟</p>
-              <h2>环境、部署与回滚</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-10" /> 已完成
-            </label>
-          </header>
-
-          <div class="code-block">
-            <div class="code-title"><span>Staging 自动、Production 手动</span><button class="copy">复制</button></div>
-            <pre><code>deploy-staging:
-  stage: deploy
-  needs: [build-image]
-  environment:
-    name: staging
-    url: https://staging.example.com
-  resource_group: staging
-  script:
-    - ./scripts/deploy.sh staging "$CI_COMMIT_SHA"
-    - ./scripts/smoke-test.sh https://staging.example.com
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-
-deploy-production:
-  stage: deploy
-  needs: [build-image]
-  environment:
-    name: production
-    url: https://example.com
-  resource_group: production
-  interruptible: false
-  script:
-    - ./scripts/deploy.sh production "$CI_COMMIT_SHA"
-    - ./scripts/smoke-test.sh https://example.com
-  rules:
-    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
-      when: manual
-    - when: never</code></pre>
-          </div>
-
-          <ul>
-            <li><code>environment</code> 让 GitLab 记录部署历史和目标地址。</li>
-            <li><code>resource_group</code> 保证同一环境一次只有一个部署，避免新旧版本交错。</li>
-            <li>生产部署不应设置 interruptible；已经开始的部署不应被新 Pipeline 随意取消。</li>
-            <li>脚本必须幂等，并等待 rollout 和健康检查完成后再返回成功。</li>
-          </ul>
-
-          <h3>回滚设计</h3>
-          <ol>
-            <li>记录已部署镜像 digest、配置版本和数据库迁移版本。</li>
-            <li>保留前一稳定版本；回滚 Job 接受明确版本，不依赖 latest。</li>
-            <li>数据库采用 expand/contract，保证新旧应用在迁移窗口内兼容。</li>
-            <li>回滚后执行 smoke test 并检查关键指标，而不只看命令退出码。</li>
-          </ol>
-
-          <h3>Review Apps</h3>
-          <p>
-            合并请求可创建 <code>review/$CI_COMMIT_REF_SLUG</code> 动态环境，并配置
-            <code>on_stop</code> 和 <code>auto_stop_in</code>。域名、namespace 和数据库都必须包含唯一 slug。
-          </p>
-        </article>
-
-        <article class="chapter" id="chapter-11">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 11 章 · 生产 · 45 分钟</p>
-              <h2>变量、密钥与安全</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-11" /> 已完成
-            </label>
-          </header>
-
-          <div class="callout danger">
-            <strong>关键事实</strong>
-            CI 脚本就是可执行代码。能修改 .gitlab-ci.yml、被 include 的模板、Dockerfile
-            或构建脚本的人，可能尝试读取变量、控制 Runner 或篡改制品。
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>变量选项</th><th>作用</th><th>适用场景</th></tr></thead>
-              <tbody>
-                <tr><td>Masked</td><td>日志中隐藏匹配值</td><td>令牌、密码；不能代替权限控制</td></tr>
-                <tr><td>Hidden</td><td>保存后不再在 UI 显示值</td><td>长期机密</td></tr>
-                <tr><td>Protected</td><td>只向保护分支/标签提供</td><td>生产密钥、发布签名</td></tr>
-                <tr><td>Environment scope</td><td>限制到指定环境</td><td>staging/production 分离</td></tr>
-                <tr><td>File 类型</td><td>以临时文件路径提供</td><td>证书、kubeconfig、私钥</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout warning">
-            Masked 不能阻止恶意脚本把密钥编码、分片或发送到外部。真正的防线是保护分支、审批、隔离
-            Runner、最小权限和短期凭证。
-          </div>
-
-          <h3>使用 OIDC 短期身份</h3>
-          <div class="code-block">
-            <div class="code-title"><span>id_tokens</span><button class="copy">复制</button></div>
-            <pre><code>deploy:
-  id_tokens:
-    CLOUD_ID_TOKEN:
-      aud: https://cloud.example.com
-  script:
-    - &gt;
-      cloud-cli exchange-token
-      --jwt "$CLOUD_ID_TOKEN"
-      --role "gitlab-deployer"
-    - ./scripts/deploy.sh</code></pre>
-          </div>
-
-          <h3>Runner 安全基线</h3>
-          <ul class="checklist">
-            <li>不可信项目与生产部署使用不同 Runner 池、主机和云身份。</li>
-            <li>生产 Runner 设为 protected，只执行保护分支或标签。</li>
-            <li>避免 privileged、宿主目录挂载和 docker.sock。</li>
-            <li>限制允许的镜像和服务镜像，定期升级 Runner 与宿主系统。</li>
-            <li>第三方 include 固定版本并审查，镜像固定版本或 digest。</li>
-            <li>Fork 合并请求不自动获得保护变量或生产 Runner。</li>
-          </ul>
-        </article>
-
-        <article class="chapter" id="chapter-12">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 12 章 · 生产 · 50 分钟</p>
-              <h2>Runner 运维与排错</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-12" /> 已完成
-            </label>
-          </header>
-
-          <h3>容量和并发</h3>
-          <div class="code-block">
-            <div class="code-title"><span>config.toml 运维起点</span><button class="copy">复制</button></div>
-            <pre><code>concurrent = 4
-check_interval = 3
-
-[[runners]]
-  name = "docker-pool-01"
-  url = "https://gitlab.example.com"
-  executor = "docker"
-  limit = 2
-  request_concurrency = 2
-
-  [runners.docker]
-    image = "alpine:3.20"
-    privileged = false
-    volumes = ["/cache"]
-    allowed_pull_policies = ["always", "if-not-present"]
-    allowed_images = ["registry.example.com/*:*", "node:*", "alpine:*"]</code></pre>
-          </div>
-
-          <p>
-            <code>concurrent</code> 是 Runner 进程的全局并发上限，<code>limit</code>
-            是单个 runner 配置的上限。容量规划还需考虑 CPU、内存、磁盘 I/O、网络和外部 API 限流。
-          </p>
-
-          <h3>故障速查</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>现象</th><th>首要检查</th><th>常见原因</th></tr></thead>
-              <tbody>
-                <tr><td>Job 一直 pending</td><td>Runner 在线、tags、protected</td><td>无匹配 Runner 或容量已满</td></tr>
-                <tr><td>克隆仓库失败</td><td>Job 容器 DNS 与 URL</td><td>本地域名不可解析、证书错误</td></tr>
-                <tr><td>拉取镜像失败</td><td>Registry 登录和代理</td><td>限流、网络、错误标签</td></tr>
-                <tr><td>No space left</td><td>docker system df</td><td>镜像层、缓存、日志未清理</td></tr>
-                <tr><td>Cache 不命中</td><td>key、共享存储</td><td>不同 Runner 的本地缓存不共享</td></tr>
-                <tr><td>本地成功、CI 失败</td><td>镜像、Shell、工作目录</td><td>环境不一致或依赖隐式状态</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="code-block">
-            <div class="code-title"><span>诊断命令</span><button class="copy">复制</button></div>
-            <pre><code>docker logs --tail 200 gitlab-runner
-docker exec gitlab-runner gitlab-runner list
-docker exec gitlab-runner gitlab-runner verify
-
-docker network inspect gitlab-ci-lab
-docker exec gitlab-runner getent hosts gitlab.local
-
-docker system df
-df -h
-free -h
-
-# 用同一镜像在本地复现
-docker run --rm -it -v "$PWD:/work" -w /work node:22-alpine sh</code></pre>
-          </div>
-
-          <ul>
-            <li>监控队列等待时间、Job 时长、失败率、并发利用率和主机资源。</li>
-            <li>共享缓存使用对象存储并设置生命周期，不要依赖单机 <code>/cache</code>。</li>
-            <li>先在预生产 Runner 验证新版本，再滚动升级。</li>
-            <li>配置日志轮转和可控的 Docker 垃圾回收，不要在 Job 运行中粗暴删除资源。</li>
-          </ul>
-        </article>
-
-        <article class="chapter" id="chapter-13">
-          <header class="chapter-head">
-            <div>
-              <p class="chapter-kicker">第 13 章 · 生产 · 75 分钟</p>
-              <h2>综合项目与验收</h2>
-            </div>
-            <label class="complete-label">
-              <input type="checkbox" data-complete="chapter-13" /> 已完成
-            </label>
-          </header>
-
-          <p>
-            将示例项目升级为具备并行反馈、测试报告、可验证制品和受控部署的流水线。下面是可直接运行的基线。
-          </p>
-
-          <div class="code-block">
-            <div class="code-title"><span>完整 .gitlab-ci.yml</span><button class="copy">复制</button></div>
-            <pre><code>workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS'
-      when: never
-    - if: '$CI_COMMIT_BRANCH'
-    - if: '$CI_COMMIT_TAG'
-
-stages: [verify, test, build, package, deploy]
-
-default:
-  image: node:22-alpine
-  tags: [lab-docker]
-  interruptible: true
-  cache:
-    key:
-      files: [package-lock.json]
-    paths: [.npm/]
-  before_script:
-    - npm ci --cache .npm --prefer-offline
-
-lint:
-  stage: verify
-  needs: []
-  script: [npm run lint]
-
-unit-test:
-  stage: test
-  needs: []
-  script:
-    - node --test --test-reporter=junit &gt; junit.xml
-  artifacts:
-    when: always
-    reports:
-      junit: junit.xml
-    paths: [junit.xml]
-    expire_in: 7 days
-
-build:
-  stage: build
-  needs: []
-  script:
-    - mkdir -p dist
-    - cp -r src package.json package-lock.json dist/
-  artifacts:
-    name: "app-$CI_COMMIT_SHORT_SHA"
-    paths: [dist/]
-    expire_in: 7 days
-
-package:
-  stage: package
-  needs:
-    - job: build
-      artifacts: true
-    - job: unit-test
-      artifacts: false
-  before_script: []
-  script:
-    - tar -czf "app-$CI_COMMIT_SHA.tgz" dist/
-    - sha256sum "app-$CI_COMMIT_SHA.tgz" &gt; SHA256SUMS
-  artifacts:
-    paths:
-      - "app-*.tgz"
-      - SHA256SUMS
-    expire_in: 30 days
-
-deploy-lab:
-  stage: deploy
-  needs:
-    - job: package
-      artifacts: true
-  before_script: []
-  environment:
-    name: lab
-  resource_group: lab
-  interruptible: false
-  script:
-    - sha256sum -c SHA256SUMS
-    - echo "在这里替换为真实部署命令"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      when: manual
-    - when: never</code></pre>
-          </div>
-
-          <h3>必须完成的实验</h3>
-          <ol>
-            <li>创建 feature 分支，确认 lint、test、build 并行开始，deploy 不出现。</li>
-            <li>故意破坏测试，确认 JUnit 报告仍上传且 package 不执行。</li>
-            <li>连续运行两次比较 npm ci 日志和耗时，再清除缓存比较一次。</li>
-            <li>下载 tgz 与 SHA256SUMS，在本地校验哈希。</li>
-            <li>合并后手动触发 deploy-lab，确认 resource_group 生效。</li>
-            <li>暂停 Runner 观察 pending，再恢复 Runner 并确认 Job 被领取。</li>
-          </ol>
-
-          <h3>官方资料</h3>
-          <ul>
-            <li><a href="https://docs.gitlab.com/ci/yaml/">CI/CD YAML 语法参考</a></li>
-            <li><a href="https://docs.gitlab.com/runner/register/">Runner 注册</a></li>
-            <li><a href="https://docs.gitlab.com/runner/executors/docker/">Docker executor</a></li>
-            <li><a href="https://docs.gitlab.com/install/docker/installation/">Docker 安装 GitLab</a></li>
-            <li><a href="https://docs.gitlab.com/ci/caching/">缓存</a></li>
-            <li><a href="https://docs.gitlab.com/ci/yaml/needs/">needs 与 DAG</a></li>
-            <li><a href="https://docs.gitlab.com/ci/docker/using_buildkit/">BuildKit 构建镜像</a></li>
-            <li><a href="https://docs.gitlab.com/ci/resource_groups/">resource_group</a></li>
-          </ul>
-
-          <div class="callout success">
-            <strong>最终验收</strong>
-            你应该能够解释 Job 为何不共享文件、Cache 与 Artifact 的区别、pending
-            的排查顺序、docker.sock 的风险、如何防止重复部署，以及如何保护生产密钥。
-          </div>
-        </article>
-      </main>
-    </div>
+        </div>
+
+        <div class="principle-grid">
+          <article>
+            <span>01</span>
+            <h3>从调用链出发</h3>
+            <p>不止罗列名词，而是追踪一次操作如何穿过组件、协议和系统边界。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>用实验验证</h3>
+            <p>提供可以运行的命令、配置和故障场景，让结论能够被复现。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>展示真实边界</h3>
+            <p>明确安全风险、版本差异和简化条件，不用漂亮图示掩盖复杂度。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>tces1 / systems atlas</strong>
+        <span>Built as static pages, indexed dynamically.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/tces1" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#top" data-scroll-top>Top ↑</a>
+      </div>
+    </footer>
+
+    <noscript>
+      <div class="noscript">
+        此导航页需要 JavaScript 读取项目列表。你仍可前往
+        <a href="https://github.com/tces1">GitHub 主页</a>查看全部仓库。
+      </div>
+    </noscript>
   </body>
 </html>
